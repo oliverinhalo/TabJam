@@ -310,11 +310,19 @@ function SongsterrLookup() {
         <div className="songsterr__result">
           <div className="nowplaying__title">{meta.title}</div>
           <div className="nowplaying__artist">{meta.artist}</div>
-          <p className="panel__hint">
-            Name your file <code>{meta.artist} - {meta.title}.gp5</code> and it will
-            show up correctly in the list.
-          </p>
-          <ol className="songsterr__tracks">
+           <p className="panel__hint">
+             Name your file <code>{meta.artist} - {meta.title}.gp5</code> and it will
+             show up correctly in the list.
+           </p>
+           <a
+             className="button"
+             href={meta.pageUrl}
+             target="_blank"
+             rel="noopener noreferrer"
+           >
+             Open Songsterr in browser
+           </a>
+           <ol className="songsterr__tracks">
             {meta.tracks.map((track) => (
               <li key={track.index}>
                 {track.name}
