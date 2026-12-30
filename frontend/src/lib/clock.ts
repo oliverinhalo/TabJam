@@ -1,5 +1,3 @@
-import type { ClientToServerEvents, ServerToClientEvents } from '@tabjam/shared';
-import type { Socket } from 'socket.io-client';
 
 /**
  * Server/client clock synchronisation.
@@ -15,7 +13,9 @@ import type { Socket } from 'socket.io-client';
  * clock, and assume the trip took the same time in each direction.
  */
 
-type TabJamSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
+interface TabJamSocket {
+  emit(event: string, payload?: unknown, ack?: (result: any) => void): unknown;
+}
 
 export interface ClockEstimate {
   /** Add this to a local timestamp to get server time. */

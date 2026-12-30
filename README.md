@@ -226,6 +226,22 @@ tabjam.example.com {
 Serving over HTTPS also unlocks the microphone-based Sync check, which browsers
 only allow in a secure context.
 
+### Cloudflare deployment
+
+The production deployment runs entirely on Cloudflare Workers. The Worker serves
+the Vite frontend, Durable Objects hold each room and its WebSocket connections,
+and R2 stores uploaded Guitar Pro files. No Raspberry Pi or Node server is
+required.
+
+```bash
+npm run build
+npm run deploy
+```
+
+Before the first deploy, create the R2 bucket named `tabjam-library` in the
+Cloudflare account. The old Pi library is not migrated; users upload files
+through the Songs panel.
+
 ## Running it in development
 
 ```bash

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { io, type Socket } from 'socket.io-client';
 import {
   DEFAULT_SETTINGS,
   DEFAULT_TRANSPORT,
@@ -14,8 +13,9 @@ import {
 import { getDeviceId, getDeviceName, regenerateDeviceId, setDeviceName } from './device';
 import { openTabChannel } from './tabs';
 import { ClockSync, RESYNC_INTERVAL_MS, estimateClockOffset } from './clock';
+import { RoomSocket } from './socket';
 
-type TabJamSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
+type TabJamSocket = RoomSocket;
 
 export interface Notice {
   id: number;
@@ -185,7 +185,7 @@ export function useRoom(roomId: string): RoomApi {
      * which surfaces as a permanently "offline" room. Polling connects
      * essentially everywhere and silently upgrades when it can.
      */
-    const socket: TabJamSocket = io();
+    const socket: TabJamSocket = new RoomSocket(roomId);
     socketRef.current = socket;
 
     const join = () => {
